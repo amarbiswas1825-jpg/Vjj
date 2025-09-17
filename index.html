@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You Won</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f8ff; text-align: center; padding: 50px; }
+    .box { background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: inline-block; }
+    h1 { color: #2e8b57; }
+    button { padding: 12px 25px; margin: 15px; border: none; border-radius: 10px; font-size: 16px; cursor: pointer; }
+    .withdraw-btn { background: #007bff; color: white; }
+    .join-btn { background: #28a745; color: white; display: block; margin: 10px auto; font-size: 18px; }
+    #upiSection { margin-top: 20px; display: none; }
+    input { padding: 10px; border: 1px solid #ccc; border-radius: 8px; width: 250px; margin-top: 10px; }
+    .success { color: green; font-weight: bold; margin-top: 20px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🎉 You Won ₹200 Rs</h1>
+    <button class="withdraw-btn" onclick="showChannels()">Withdraw</button>
+    <div id="channelSection"></div>
+    <div id="upiSection">
+      <input type="text" id="upiId" placeholder="Enter UPI ID"><br>
+      <button class="withdraw-btn" onclick="applyWithdrawal()">Apply</button>
+    </div>
+    <div id="successMsg" class="success">✅ Withdrawal Success! Please wait 2/4 hours.</div>
+  </div>
+
+  <script>
+    function getChannels() {
+      return JSON.parse(localStorage.getItem('channels') || '[]');
+    }
+
+    function showChannels() {
+      const channelSection = document.getElementById('channelSection');
+      channelSection.innerHTML = '';
+      const channels = getChannels();
+      if(channels.length === 0) {
+        channelSection.innerHTML = '<p>No channels available. Please add from Admin Panel.</p>';
+      } else {
+        channels.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.className = 'join-btn';
+          btn.innerText = 'Join ' + ch.title;
+          btn.onclick = () => window.open(ch.link, '_blank');
+          channelSection.appendChild(btn);
+        });
+      }
+      document.getElementById('upiSection').style.display = 'block';
+    }
+
+    function applyWithdrawal() {
+      const upiId = document.getElementById('upiId').value.trim();
+      if(upiId === '') {
+        alert('Please enter UPI ID');
+        return;
+      }
+      document.getElementById('successMsg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
